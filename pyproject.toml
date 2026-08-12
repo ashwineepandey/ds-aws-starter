@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ds-project-template"
+version = "0.1.0"
+description = "A minimal, modern data science project template."
+authors = ["Your Name <your@email.com>"]
+readme = "README.md"
+requires-python = ">=3.9"
+
+[tool.uv]
+# uv-specific config can go here if needed
+
+[project.dependencies]
+numpy = "*"
+pandas = "*"
+jupyter = "*"
+
+
+

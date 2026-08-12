@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    volumes:
+      - ./:/app
+      - ~/.ssh:/root/.ssh:ro  # For GitHub access
+    ports:
+      - "${JUPYTER_PORT:-8888}:8888"  # Jupyter (configurable via .env)
+      - "${API_PORT:-8000}:8000"      # FastAPI (configurable via .env)
+    environment:
+      - PYTHONPATH=/app
+    command: jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --NotebookApp.token=''
+    
+  # Optional: Add a service for model serving
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    volumes:
+      - ./:/app
+    ports:
+      - "${API_SERVER_PORT:-8001}:8000"
+    command: uvicorn src.api:app --host 0.0.0.0 --port 8000 --reload
